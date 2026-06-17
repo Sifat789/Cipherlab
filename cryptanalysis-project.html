@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <!-- ============================================================
+       CRYPTANALYSIS & CIPHER SIMULATOR - PROJECT PAGE
+       ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>Cryptanalysis & Cipher Simulator | Portfolio Project</title>
+  <meta name="description" content="Interactive browser-based implementations of Caesar, Monoalphabetic, Vigenère, Playfair, and Hill ciphers. Includes frequency analysis and cipher comparison table." />
+  <meta name="keywords"    content="cryptanalysis, caesar cipher, vigenere, playfair, hill cipher, monoalphabetic, frequency analysis, cryptography" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/cipher.css" />
+
+  <!-- Chart.js via CDN (for Frequency Analysis) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       NAVBAR
+  ══════════════════════════════════════════ -->
+  <nav id="navbar" role="navigation" aria-label="Main Navigation">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">CIPHER.IO</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">← Back to Portfolio</a></li>
+        <li><a href="#caesar">Caesar</a></li>
+        <li><a href="#monoalphabetic">Monoalphabetic</a></li>
+        <li><a href="#vigenere">Vigenère</a></li>
+        <li><a href="#playfair">Playfair</a></li>
+        <li><a href="#hill">Hill</a></li>
+        <li><a href="#freq-analysis">Frequency</a></li>
+        <li><a href="#comparison">Compare</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">🌙</button>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle mobile menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════
+       HERO
+  ══════════════════════════════════════════ -->
+  <header class="cipher-page-hero" role="banner">
+    <div class="container">
+      <a href="index.html" class="back-btn">← Back to Portfolio</a>
+
+      <span class="hero-label">🔐 Major Project · Cryptography</span>
+      <h1>Cryptanalysis &amp; Cipher Simulator</h1>
+      <p>
+        Explore five classical cipher algorithms with interactive encryption/decryption,
+        letter frequency analysis, and a comprehensive comparison table.
+        All algorithms run entirely in your browser — no server required.
+      </p>
+
+      <!-- Navigation Tabs -->
+      <nav class="cipher-nav-tabs" aria-label="Cipher navigation">
+        <button class="cipher-tab active" data-target="caesar">Caesar</button>
+        <button class="cipher-tab" data-target="monoalphabetic">Monoalphabetic</button>
+        <button class="cipher-tab" data-target="vigenere">Vigenère</button>
+        <button class="cipher-tab" data-target="playfair">Playfair</button>
+        <button class="cipher-tab" data-target="hill">Hill</button>
+        <button class="cipher-tab" data-target="freq-analysis">Frequency Analysis</button>
+        <button class="cipher-tab" data-target="comparison">Comparison Table</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+  <!-- ══════════════════════════════════════════
+       1. CAESAR CIPHER
+  ══════════════════════════════════════════ -->
+  <section class="cipher-section" id="caesar" aria-label="Caesar Cipher">
+    <div class="container">
+      <div class="cipher-section-header reveal">
+        <span class="cipher-badge caesar">① Substitution Cipher</span>
+        <h2>Caesar Cipher</h2>
+        <p>The simplest and most well-known cipher technique — shift each letter by a fixed number of positions in the alphabet.</p>
+      </div>
+
+      <div class="cipher-layout">
+
+        <!-- Explanation -->
+        <div class="explanation-panel reveal">
+          <div class="exp-title">How It Works</div>
+          <p class="exp-text">
+            The Caesar cipher shifts every letter in the plaintext by a fixed number of positions
+            (the <em>key</em> or <em>shift</em>) in the alphabet. It is one of the earliest known
+            encryption techniques, used by Julius Caesar to protect military messages.
+          </p>
+
+          <div class="exp-formula">
+            <div>Encrypt: C = (P + key) mod 26</div>
+            <div>Decrypt: P = (C - key + 26) mod 26</div>
+            <div style="color:var(--text-muted);margin-top:8px;">P = plaintext position (A=0 … Z=25)</div>
+            <div style="color:var(--text-muted);">C = ciphertext position</div>
+          </div>
+
+          <p class="exp-text">
+            <strong>Example:</strong> With shift = 3, the letter 'A' becomes 'D', 'B' becomes 'E', etc.
+          </p>
+
+          <div class="exp-steps">
+            <div class="exp-step">
+              <span class="step-num">1</span>
+              <span class="step-text">Write the plaintext message.</span>
+            </div>
+            <div class="exp-step">
+              <span class="step-num">2</span>
+              <span class="step-text">Choose a shift key (0–25).</span>
+            </div>
+            <div class="exp-step">
+              <span class="step-num">3</span>
+              <span class="step-text">Shift each letter forward (encrypt) or backward (decrypt).</span>
+            </div>
+            <div class="exp-step">
+              <span class="step-num">4</span>
+              <span class="step-text">Non-alpha characters are preserved unchanged.</span>
+            </div>
+          </div>
+
+          <p class="exp-text" style="margin-top:14px;">
+            ⚠️ <strong>Security Note:</strong> Caesar cipher has only 25 possible keys and is trivially
+            broken by brute force. It provides essentially no cryptographic security in modern contexts.
+          </p>
+        </div>
+
+        <!-- Tool Panel -->
+        <div class="tool-panel reveal reveal-delay-1">
+          <div class="tool-header">
+            <div class="tool-header-title">🔐 Caesar Cipher Simulator</div>
+          </div>
+          <div class="tool-body">
+
+            <label class="tool-label" for="caesar-input">Plaintext / Ciphertext</label>
+            <textarea class="tool-textarea" id="caesar-input" placeholder="Enter your message here (e.g., Hello World)..." aria-label="Input text for Caesar cipher"></textarea>
+
+            <label class="tool-label" for="caesar-shift">Shift Key (0 – 25)</label>
+            <input type="number" class="tool-input" id="caesar-shift" min="0" max="25" value="3" placeholder="Enter shift (0-25)" aria-label="Caesar cipher shift key" />
+
+            <!-- Action Buttons -->
+            <div class="cipher-action-btns">
+              <button class="btn btn-cipher-enc" onclick="caesarProcess(true)" id="caesar-enc-btn" aria-label="Encrypt with Caesar cipher">🔒 Encrypt</button>
+              <button class="btn btn-cipher-dec" onclick="caesarProcess(false)" id="caesar-dec-btn" aria-label="Decrypt with Caesar cipher">🔓 Decrypt</button>
+              <button class="btn btn-cipher-clear" onclick="caesarClear()" aria-label="Clear Caesar cipher fields">✕ Clear</button>
+            </div>
+
+            <!-- Message -->
+            <div class="cipher-msg" id="caesar-msg" role="alert"></div>
+
+            <!-- Output -->
+            <div class="output-wrapper">
+              <div class="output-area" id="caesar-output" aria-live="polite" aria-label="Caesar cipher result">
+                <span class="output-label">Result</span>
+                <em style="color:var(--text-muted);">Output will appear here…</em>
+              </div>
+              <button class="output-copy-btn" data-src="caesar-output" onclick="copyOutput(this,'caesar-output')" aria-label="Copy result">📋 Copy</button>
+            </div>
+
+            <!-- Step Demo -->
+            <div class="step-demo" id="caesar-step-demo" aria-live="polite"></div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       2. MONOALPHABETIC SUBSTITUTION CIPHER
+  ══════════════════════════════════════════ -->
+  <section class="cipher-section" id="monoalphabetic" aria-label="Monoalphabetic Cipher">
+    <div class="container">
+      <div class="cipher-section-header reveal">
+        <span class="cipher-badge mono">② Substitution Cipher</span>
+        <h2>Monoalphabetic Substitution Cipher</h2>
+        <p>A more complex substitution where each letter maps to a unique, fixed letter in the alphabet — defined by a 26-letter key.</p>
+      </div>
+
+      <div class="cipher-layout">
+
+        <!-- Explanation -->
+        <div class="explanation-panel reveal">
+          <div class="exp-title">How It Works</div>
+          <p class="exp-text">
+            Unlike Caesar, a monoalphabetic substitution cipher uses a <em>permutation</em> of the
+            alphabet as the key. Each letter is replaced by its corresponding letter in the key.
+            There are 26! ≈ 4 × 10²⁶ possible keys.
+          </p>
+
+          <div class="exp-formula">
+            <div>Key: QWERTYUIOPASDFGHJKLZXCVBNM</div>
+            <div>Map: A→Q, B→W, C→E, D→R, …</div>
+            <div style="margin-top:8px;color:var(--text-muted);">Plaintext:  A B C D E F G H I J K …</div>
+            <div style="color:var(--text-muted);">Ciphertext: Q W E R T Y U I O P A …</div>
+          </div>
+
+          <div class="exp-steps">
+            <div class="exp-step">
+              <span class="step-num">1</span>
+              <span class="step-text">Define or generate a 26-letter substitution key (all unique letters).</span>
+            </div>
+            <div class="exp-step">
+              <span class="step-num">2</span>
+              <span class="step-text">Map each plaintext letter to its corresponding key letter.</span>
+            </div>
+            <div class="exp-step">
+              <span class="step-num">3</span>
+              <span class="step-text">For decryption, use the inverse mapping.</span>
+            </div>
+          </div>
+
+          <p class="exp-text" style="margin-top:14px;">
+            ⚠️ <strong>Security Note:</strong> Despite the huge key space, monoalphabetic ciphers
+            are vulnerable to frequency analysis — the most common ciphertext letter likely maps
+            to 'E' in English plaintext.
+          </p>
+        </div>
+
+        <!-- Tool Panel -->
+        <div class="tool-panel reveal reveal-delay-1">
+          <div class="tool-header">
+            <div class="tool-header-title">🔤 Monoalphabetic Cipher Simulator</div>
+          </div>
+          <div class="tool-body">
+
+            <label class="tool-label" for="mono-input">Plaintext / Ciphertext</label>
+            <textarea class="tool-textarea" id="mono-input" placeholder="Enter your message here…" aria-label="Input text"></textarea>
+
+            <label class="tool-label" for="mono-key">Substitution Key (26 unique letters)</label>
+            <input type="text" class="tool-input" id="mono-key" maxlength="26"
+              placeholder="e.g., QWERTYUIOPASDFGHJKLZXCVBNM"
+              aria-label="26-letter substitution key" />
+            <div style="display:flex;justify-content:flex-end;margin-top:-8px;margin-bottom:10px;">
+              <button class="btn-cipher-clear" onclick="monoGenerateKey()" style="font-size:0.78rem;padding:4px 10px;border:1px solid var(--border-color);border-radius:4px;color:var(--accent-cyan);">🎲 Generate Random Key</button>
+            </div>
+
+            <div class="cipher-action-btns">
+              <button class="btn btn-cipher-enc" onclick="monoProcess(true)"  id="mono-enc-btn">🔒 Encrypt</button>
+              <button class="btn btn-cipher-dec" onclick="monoProcess(false)" id="mono-dec-btn">🔓 Decrypt</button>
+              <button class="btn btn-cipher-clear" onclick="monoClear()">✕ Clear</button>
+            </div>
+
+            <div class="cipher-msg" id="mono-msg" role="alert"></div>
+
+            <div class="output-wrapper">
+              <div class="output-area" id="mono-output" aria-live="polite">
+                <span class="output-label">Result</span>
+                <em style="color:var(--text-muted);">Output will appear here…</em>
+              </div>
+              <button class="output-copy-btn" data-src="mono-output" onclick="copyOutput(this,'mono-output')">📋 Copy</button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       3. VIGENÈRE CIPHER
+  ══════════════════════════════════════════ -->
+  <section class="cipher-section" id="vigenere" aria-label="Vigenère Cipher">
+    <div class="container">
+      <div class="cipher-section-header reveal">
+        <span class="cipher-badge vigenere">③ Polyalphabetic Cipher</span>
+        <h2>Vigenère Cipher</h2>
+        <p>A polyalphabetic cipher using a keyword that creates multiple Caesar shifts, making frequency analysis significantly harder.</p>
+      </div>
+
+      <div class="cipher-layout">
+
+        <!-- Explanation -->
+        <div class="explanation-panel reveal">
+          <div class="exp-title">How It Works</div>
+          <p class="exp-text">
+            The Vigenère cipher applies a different Caesar shift for each character, determined by
+            the repeating keyword. If the key is "KEY" and the text is "HELLO":
+          </p>
+
+          <div class="exp-formula">
+            <div>Encrypt: Ci = (Pi + Ki) mod 26</div>
+            <div>Decrypt: Pi = (Ci − Ki + 26) mod 26</div>
+            <div style="margin-top:8px;color:var(--text-muted);">Plaintext:  H  E  L  L  O</div>
+            <div style="color:var(--text-muted);">Key:        K  E  Y  K  E</div>
+            <div style="color:var(--text-muted);">Shifts:     10 4  24 10 4</div>
+            <div style="color:var(--accent-green);">Ciphertext: R  I  J  V  S</div>
+          </div>
+
+          <div class="exp-steps">
+            <div class="exp-step">
+              <span class="step-num">1</span>
+              <span class="step-text">Choose a keyword (e.g., "KEY").</span>
+            </div>
+            <div class="exp-step">
+              <span class="step-num">2</span>
+              <span class="step-text">Repeat the keyword to match the plaintext length.</span>
+            </div>
+            <div class="exp-step">
+              <span class="step-num">3</span>
+              <span class="step-text">Add each plaintext letter position to the corresponding key letter position (mod 26).</span>
+            </div>
+            <div class="exp-step">
+              <span class="step-num">4</span>
+              <span class="step-text">Non-alphabetic characters are passed through unchanged; key index advances only for letters.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tool Panel -->
+        <div class="tool-panel reveal reveal-delay-1">
+          <div class="tool-header">
+            <div class="tool-header-title">🗝️ Vigenère Cipher Simulator</div>
+          </div>
+          <div class="tool-body">
+
+            <label class="tool-label" for="vig-input">Plaintext / Ciphertext</label>
+            <textarea class="tool-textarea" id="vig-input" placeholder="Enter your message here…" aria-label="Input text for Vigenère cipher"></textarea>
+
+            <label class="tool-label" for="vig-key">Keyword (letters only)</label>
+            <input type="text" class="tool-input" id="vig-key" placeholder="e.g., SECRET or KEY" aria-label="Vigenère keyword" />
+
+            <div class="cipher-action-btns">
+              <button class="btn btn-cipher-enc" onclick="vigenereProcess(true)"  id="vig-enc-btn">🔒 Encrypt</button>
+              <button class="btn btn-cipher-dec" onclick="vigenereProcess(false)" id="vig-dec-btn">🔓 Decrypt</button>
+              <button class="btn btn-cipher-clear" onclick="vigenereClear()">✕ Clear</button>
+            </div>
+
+            <div class="cipher-msg" id="vig-msg" role="alert"></div>
+
+            <div class="output-wrapper">
+              <div class="output-area" id="vig-output" aria-live="polite">
+                <span class="output-label">Result</span>
+                <em style="color:var(--text-muted);">Output will appear here…</em>
+              </div>
+              <button class="output-copy-btn" data-src="vig-output" onclick="copyOutput(this,'vig-output')">📋 Copy</button>
+            </div>
+
+            <div class="step-demo" id="vig-step-demo" aria-live="polite"></div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       4. PLAYFAIR CIPHER
+  ══════════════════════════════════════════ -->
+  <section class="cipher-section" id="playfair" aria-label="Playfair Cipher">
+    <div class="container">
+      <div class="cipher-section-header reveal">
+        <span class="cipher-badge playfair">④ Digraph Substitution</span>
+        <h2>Playfair Cipher</h2>
+        <p>Encrypts pairs of letters (digraphs) using a 5×5 matrix derived from a keyword — harder to crack than single-letter substitution.</p>
+      </div>
+
+      <div class="cipher-layout">
+
+        <!-- Explanation -->
+        <div class="explanation-panel reveal">
+          <div class="exp-title">How It Works</div>
+          <p class="exp-text">
+            The Playfair cipher uses a 5×5 matrix (I and J share a cell). The key fills the matrix
+            first (no duplicates), then remaining letters fill in order.
+          </p>
+
+          <div class="exp-formula">
+            <div>Key: KEYWORD → matrix:</div>
+            <div style="margin-top:6px;letter-spacing:8px;color:var(--accent-orange);">K E Y W O</div>
+            <div style="letter-spacing:8px;color:var(--accent-orange);">R D A B C</div>
+            <div style="letter-spacing:8px;color:var(--accent-orange);">F G H I L</div>
+            <div style="letter-spacing:8px;color:var(--accent-orange);">M N P Q S</div>
+            <div style="letter-spacing:8px;color:var(--accent-orange);">T U V X Z</div>
+          </div>
+
+          <div class="exp-steps">
+            <div class="exp-step">
+              <span class="step-num">1</span>
+              <span class="step-text">Build the 5×5 matrix from the key (I=J, no duplicates).</span>
+            </div>
+            <div class="exp-step">
+              <span class="step-num">2</span>
+              <span class="step-text">Prepare plaintext into pairs (add X between double letters, X at end if odd).</span>
+            </div>
+            <div class="exp-step">
+              <span class="step-num">3</span>
+              <span class="step-text"><strong>Same row:</strong> shift each letter right (+1) or left (-1).</span>
+            </div>
+            <div class="exp-step">
+              <span class="step-num">4</span>
+              <span class="step-text"><strong>Same column:</strong> shift each letter down (+1) or up (-1).</span>
+            </div>
+            <div class="exp-step">
+              <span class="step-num">5</span>
+              <span class="step-text"><strong>Rectangle:</strong> swap columns — each letter takes the column of the other.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tool Panel -->
+        <div class="tool-panel reveal reveal-delay-1">
+          <div class="tool-header">
+            <div class="tool-header-title">🔲 Playfair Cipher Simulator</div>
+          </div>
+          <div class="tool-body">
+
+            <label class="tool-label" for="playfair-key">Key (generates the 5×5 matrix)</label>
+            <div style="display:flex;gap:8px;margin-bottom:0;">
+              <input type="text" class="tool-input" id="playfair-key" placeholder="e.g., KEYWORD or MONARCHY" aria-label="Playfair key" style="margin-bottom:0;flex:1;" />
+              <button onclick="playfairGenerateMatrix()" style="padding:10px 14px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);color:var(--accent-orange);border-radius:var(--radius-sm);cursor:pointer;font-size:0.82rem;white-space:nowrap;font-family:var(--font-body);font-weight:600;">Generate Matrix</button>
+            </div>
+            <div style="margin-bottom:14px;"></div>
+
+            <!-- Matrix Display -->
+            <div class="matrix-label">5×5 Playfair Matrix (I=J):</div>
+            <div class="playfair-matrix-display" id="playfair-matrix-grid" aria-label="Playfair matrix" role="grid">
+              <!-- Generated by JS -->
+            </div>
+
+            <label class="tool-label" for="playfair-input" style="margin-top:16px;">Plaintext / Ciphertext</label>
+            <textarea class="tool-textarea" id="playfair-input" placeholder="Enter text (only letters used; I=J; X used for padding)…" aria-label="Input text for Playfair cipher"></textarea>
+
+            <div class="cipher-action-btns">
+              <button class="btn btn-cipher-enc" onclick="playfairProcess(true)"  id="playfair-enc-btn">🔒 Encrypt</button>
+              <button class="btn btn-cipher-dec" onclick="playfairProcess(false)" id="playfair-dec-btn">🔓 Decrypt</button>
+              <button class="btn btn-cipher-clear" onclick="playfairClear()">✕ Clear</button>
+            </div>
+
+            <div class="cipher-msg" id="playfair-msg" role="alert"></div>
+
+            <div class="output-wrapper">
+              <div class="output-area" id="playfair-output" aria-live="polite">
+                <span class="output-label">Result (digraph pairs)</span>
+                <em style="color:var(--text-muted);">Output will appear here…</em>
+              </div>
+              <button class="output-copy-btn" data-src="playfair-output" onclick="copyOutput(this,'playfair-output')">📋 Copy</button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       5. HILL CIPHER
+  ══════════════════════════════════════════ -->
+  <section class="cipher-section" id="hill" aria-label="Hill Cipher">
+    <div class="container">
+      <div class="cipher-section-header reveal">
+        <span class="cipher-badge hill">⑤ Linear Algebra Cipher</span>
+        <h2>Hill Cipher</h2>
+        <p>Uses matrix multiplication over modular arithmetic to encrypt blocks of letters — the first polygraphic cipher that was practical to operate on more than 3 symbols at once.</p>
+      </div>
+
+      <div class="cipher-layout">
+
+        <!-- Explanation -->
+        <div class="explanation-panel reveal">
+          <div class="exp-title">How It Works</div>
+          <p class="exp-text">
+            The Hill cipher encrypts a block of <em>n</em> letters at a time using an n×n key matrix K.
+            This implementation uses a 2×2 matrix. The letters are treated as numbers (A=0, …, Z=25).
+          </p>
+
+          <div class="exp-formula">
+            <div>Encrypt: C = K × P (mod 26)</div>
+            <div>Decrypt: P = K⁻¹ × C (mod 26)</div>
+            <div style="margin-top:8px;color:var(--text-muted);">K must be invertible mod 26.</div>
+            <div style="color:var(--text-muted);">gcd(det(K), 26) = 1</div>
+            <div style="margin-top:8px;color:var(--accent-red);">Example: K = [[3,3],[2,5]]</div>
+            <div style="color:var(--text-muted);">det(K) = 15−6 = 9</div>
+            <div style="color:var(--text-muted);">9⁻¹ mod 26 = 3 (since 9×3=27≡1)</div>
+          </div>
+
+          <div class="exp-steps">
+            <div class="exp-step">
+              <span class="step-num">1</span>
+              <span class="step-text">Choose a 2×2 key matrix whose determinant is coprime to 26.</span>
+            </div>
+            <div class="exp-step">
+              <span class="step-num">2</span>
+              <span class="step-text">Convert each pair of letters to numbers (A=0, …, Z=25).</span>
+            </div>
+            <div class="exp-step">
+              <span class="step-num">3</span>
+              <span class="step-text">Multiply the key matrix by the letter vector mod 26.</span>
+            </div>
+            <div class="exp-step">
+              <span class="step-num">4</span>
+              <span class="step-text">Convert result back to letters.</span>
+            </div>
+            <div class="exp-step">
+              <span class="step-num">5</span>
+              <span class="step-text">For decryption, compute the modular matrix inverse first.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tool Panel -->
+        <div class="tool-panel reveal reveal-delay-1">
+          <div class="tool-header">
+            <div class="tool-header-title">🔢 Hill Cipher Simulator (2×2)</div>
+          </div>
+          <div class="tool-body">
+
+            <!-- Key Matrix Input -->
+            <div class="matrix-label">Key Matrix K (2×2) — must be invertible mod 26</div>
+            <div class="hill-matrix-wrapper">
+              <span class="matrix-bracket">[</span>
+              <div class="hill-matrix-input">
+                <input type="number" class="tool-input hill-matrix-cell" id="hill-k11" value="3" min="0" max="25" aria-label="Matrix row 1 col 1" />
+                <input type="number" class="tool-input hill-matrix-cell" id="hill-k12" value="3" min="0" max="25" aria-label="Matrix row 1 col 2" />
+                <input type="number" class="tool-input hill-matrix-cell" id="hill-k21" value="2" min="0" max="25" aria-label="Matrix row 2 col 1" />
+                <input type="number" class="tool-input hill-matrix-cell" id="hill-k22" value="5" min="0" max="25" aria-label="Matrix row 2 col 2" />
+              </div>
+              <span class="matrix-bracket">]</span>
+            </div>
+            <button onclick="hillSetDefaultKey()" style="font-size:0.78rem;padding:4px 10px;border:1px solid var(--border-color);border-radius:4px;color:var(--accent-cyan);cursor:pointer;background:none;font-family:var(--font-body);margin-bottom:14px;">↩ Use Default Key [[3,3],[2,5]]</button>
+
+            <label class="tool-label" for="hill-input">Plaintext / Ciphertext (letters only)</label>
+            <textarea class="tool-textarea" id="hill-input" placeholder="Enter text (letters only; padded with X if odd length)…" aria-label="Input text for Hill cipher"></textarea>
+
+            <div class="cipher-action-btns">
+              <button class="btn btn-cipher-enc" onclick="hillProcess(true)"  id="hill-enc-btn">🔒 Encrypt</button>
+              <button class="btn btn-cipher-dec" onclick="hillProcess(false)" id="hill-dec-btn">🔓 Decrypt</button>
+              <button class="btn btn-cipher-clear" onclick="hillClear()">✕ Clear</button>
+            </div>
+
+            <div class="cipher-msg" id="hill-msg" role="alert"></div>
+
+            <div class="output-wrapper">
+              <div class="output-area" id="hill-output" aria-live="polite">
+                <span class="output-label">Result</span>
+                <em style="color:var(--text-muted);">Output will appear here…</em>
+              </div>
+              <button class="output-copy-btn" data-src="hill-output" onclick="copyOutput(this,'hill-output')">📋 Copy</button>
+            </div>
+
+            <div class="step-demo" id="hill-step-demo" aria-live="polite"></div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       6. FREQUENCY ANALYSIS TOOL
+  ══════════════════════════════════════════ -->
+  <section class="cipher-section" id="freq-analysis" aria-label="Frequency Analysis Tool">
+    <div class="container">
+      <div class="cipher-section-header reveal">
+        <span class="cipher-badge analysis">🔍 Cryptanalysis Tool</span>
+        <h2>Frequency Analysis</h2>
+        <p>Analyze letter frequencies in any text and compare against standard English letter distributions to identify encryption patterns.</p>
+      </div>
+
+      <div class="reveal">
+        <label class="tool-label" for="freq-input">Text to Analyze</label>
+        <textarea class="tool-textarea" id="freq-input"
+          placeholder="Paste any ciphertext or plaintext here to analyze letter frequencies…"
+          style="min-height:120px;font-family:var(--font-mono);" aria-label="Text for frequency analysis"></textarea>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px;">
+          <button class="btn btn-primary" onclick="runFrequencyAnalysis()" id="freq-analyze-btn">📊 Analyze Frequencies</button>
+          <button class="btn btn-outline btn-sm" onclick="freqClear()" id="freq-clear-btn">✕ Clear</button>
+          <button class="btn btn-outline btn-sm" onclick="document.getElementById('freq-input').value=sampleCiphertext(); runFrequencyAnalysis();" id="freq-sample-btn">📋 Load Sample Ciphertext</button>
+        </div>
+        <div class="cipher-msg" id="freq-msg" role="alert"></div>
+      </div>
+
+      <!-- Chart -->
+      <div class="freq-chart-container reveal">
+        <h3 style="font-family:var(--font-title);font-size:1rem;margin-bottom:20px;">Letter Frequency Chart</h3>
+        <div style="height:300px;position:relative;">
+          <canvas id="freq-chart" aria-label="Letter frequency chart" role="img"></canvas>
+        </div>
+        <p style="font-size:0.78rem;color:var(--text-muted);margin-top:12px;">
+          Cyan bars = your text | Purple line = English average frequency
+        </p>
+      </div>
+
+      <!-- Table -->
+      <div class="reveal">
+        <h3 style="font-family:var(--font-title);font-size:1rem;margin-bottom:16px;">Frequency Table (sorted by count)</h3>
+        <div class="freq-table-wrapper">
+          <table class="freq-table" aria-label="Letter frequency table">
+            <thead>
+              <tr>
+                <th>Letter</th>
+                <th>Count</th>
+                <th>Percentage</th>
+                <th>Relative Bar</th>
+                <th>English Avg</th>
+              </tr>
+            </thead>
+            <tbody id="freq-table-body">
+              <tr>
+                <td colspan="5" style="text-align:center;color:var(--text-muted);padding:24px;">
+                  Enter text above and click "Analyze Frequencies"
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       7. CIPHER COMPARISON TABLE
+  ══════════════════════════════════════════ -->
+  <section class="comparison-section" id="comparison" aria-label="Cipher Comparison">
+    <div class="container">
+      <div class="cipher-section-header reveal">
+        <span class="cipher-badge analysis">📋 Reference Table</span>
+        <h2>Cipher Comparison</h2>
+        <p>A comprehensive side-by-side comparison of all five classical ciphers covered in this simulator.</p>
+      </div>
+
+      <div style="overflow-x:auto;" class="reveal">
+        <table class="cipher-comparison-table" aria-label="Cipher comparison table">
+          <thead>
+            <tr>
+              <th>Cipher</th>
+              <th>Type</th>
+              <th>Security Level</th>
+              <th>Key Space</th>
+              <th>Advantages</th>
+              <th>Weaknesses</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="cipher-name-cell">🔐 Caesar</td>
+              <td>Monoalphabetic<br/>Substitution</td>
+              <td><span class="security-badge low">Very Low</span></td>
+              <td>25 keys only</td>
+              <td>
+                Simple to implement<br/>
+                Easy to understand<br/>
+                Historical significance
+              </td>
+              <td>
+                Brute-force in ≤ 25 tries<br/>
+                Vulnerable to freq. analysis<br/>
+                No practical security
+              </td>
+            </tr>
+            <tr>
+              <td class="cipher-name-cell">🔤 Monoalphabetic</td>
+              <td>Monoalphabetic<br/>Substitution</td>
+              <td><span class="security-badge low">Low</span></td>
+              <td>26! ≈ 4×10²⁶</td>
+              <td>
+                Large key space<br/>
+                Simple concept<br/>
+                Easy to implement
+              </td>
+              <td>
+                Letter frequency preserved<br/>
+                Broken by freq. analysis<br/>
+                Pattern reveals structure
+              </td>
+            </tr>
+            <tr>
+              <td class="cipher-name-cell">🗝️ Vigenère</td>
+              <td>Polyalphabetic<br/>Substitution</td>
+              <td><span class="security-badge medium">Medium</span></td>
+              <td>26ⁿ (n = key length)</td>
+              <td>
+                Defeats simple freq. analysis<br/>
+                Multiple shifts obscure patterns<br/>
+                Variable key length
+              </td>
+              <td>
+                Kasiski / Index of Coincidence attacks<br/>
+                Repeating key creates patterns<br/>
+                Weak with short keys
+              </td>
+            </tr>
+            <tr>
+              <td class="cipher-name-cell">🔲 Playfair</td>
+              <td>Digraph<br/>Substitution</td>
+              <td><span class="security-badge medium">Medium</span></td>
+              <td>25! / key permutations</td>
+              <td>
+                Encrypts letter pairs<br/>
+                Defeats single-letter freq.<br/>
+                Harder to crack manually
+              </td>
+              <td>
+                Digraph frequencies still analyzable<br/>
+                Still monoalphabetic at pair level<br/>
+                I/J ambiguity
+              </td>
+            </tr>
+            <tr>
+              <td class="cipher-name-cell">🔢 Hill</td>
+              <td>Polygraphic<br/>Substitution</td>
+              <td><span class="security-badge high">Medium-High</span></td>
+              <td>Invertible matrices mod 26</td>
+              <td>
+                Linear algebra foundation<br/>
+                Encrypts n-letter blocks<br/>
+                Obscures n-gram statistics<br/>
+                Mathematical elegance
+              </td>
+              <td>
+                Vulnerable to known-plaintext attack<br/>
+                No key scheduling<br/>
+                Requires invertible matrix<br/>
+                Not used in modern crypto
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Quick Reference -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:40px;" class="reveal">
+        <div style="background:var(--gradient-card);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:20px;">
+          <h4 style="font-family:var(--font-title);font-size:0.9rem;margin-bottom:12px;color:var(--accent-cyan);">📝 When to Use Each</h4>
+          <ul style="font-size:0.83rem;color:var(--text-secondary);line-height:1.8;">
+            <li>Caesar – Teaching & demonstrations</li>
+            <li>Monoalphabetic – Puzzle games</li>
+            <li>Vigenère – Historical encryption</li>
+            <li>Playfair – Manual field encryption</li>
+            <li>Hill – Academic / math-based study</li>
+          </ul>
+        </div>
+        <div style="background:var(--gradient-card);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:20px;">
+          <h4 style="font-family:var(--font-title);font-size:0.9rem;margin-bottom:12px;color:var(--accent-purple);">🔬 Cryptanalysis Methods</h4>
+          <ul style="font-size:0.83rem;color:var(--text-secondary);line-height:1.8;">
+            <li>Brute Force → Caesar</li>
+            <li>Frequency Analysis → Monoalphabetic</li>
+            <li>Kasiski Examination → Vigenère</li>
+            <li>Digraph Analysis → Playfair</li>
+            <li>Known-Plaintext → Hill</li>
+          </ul>
+        </div>
+        <div style="background:var(--gradient-card);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:20px;">
+          <h4 style="font-family:var(--font-title);font-size:0.9rem;margin-bottom:12px;color:var(--accent-green);">📌 English Letter Frequency</h4>
+          <div style="font-family:var(--font-mono);font-size:0.78rem;color:var(--text-secondary);line-height:1.9;">
+            <div>E=12.7% &nbsp; T=9.1% &nbsp; A=8.2%</div>
+            <div>O=7.5% &nbsp; I=7.0% &nbsp; N=6.7%</div>
+            <div>S=6.3% &nbsp; H=6.1% &nbsp; R=6.0%</div>
+            <div>D=4.3% &nbsp; L=4.0% &nbsp; U=2.8%</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  </main><!-- end #main-content -->
+
+  <!-- ══════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════ -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding:24px 0;border-top:1px solid var(--border-color);">
+        <p style="font-size:0.82rem;color:var(--text-muted);">
+          © 2026 <span style="background:var(--gradient-accent);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:700;">Sifat Shikder</span> — Cryptanalysis &amp; Cipher Simulator. All algorithms implemented from scratch in vanilla JavaScript.
+        </p>
+        <a href="index.html" class="btn btn-outline btn-sm">← Back to Portfolio</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cipher Algorithms Script -->
+  <script src="js/cipher.js"></script>
+
+  <!-- Sample Ciphertext Helper -->
+  <script>
+    function sampleCiphertext() {
+      // A famous encrypted phrase using Caesar cipher shift 13 (ROT13)
+      return `GURPHEFBSUHZNAUVFGBELHFHNYYLEHAF FZBBGUYL QBJAJVGU SRJPEVFRF NQIREFVGL NAQ QVFNFGRE PBZR SEBZ BHGFVQR HF OHGQVFBEARQZRAGNTRARENY NAQRIRAYNMLARFF GUNG PBZR SEBZ JHGUVA GENAFYNGVBA: GUVF VF GUR PBHEFR BS UHZNA UVFGBEL HF HFHNYYL EHAF FZBBGUYL QBJAJVGU SRJ PENFURF NQIREFVGL NAQ QVFNFGRE PBZR SEBZ BHGFVQR HF OHG QVFBEARQZRAG NTRARAN QR IRANA YLARRFF PBZR SEBZ JVGUVA`;
+    }
+  </script>
+
+</body>
+</html>

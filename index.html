@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <!-- ============================================================
+       PORTFOLIO - INDEX.HTML
+       Cryptography & Cybersecurity Student Portfolio
+       ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO Meta Tags -->
+  <title>Sifat Shikder | Cryptography & Cybersecurity Portfolio</title>
+  <meta name="description" content="University student portfolio specializing in Cryptography, Cybersecurity, and Digital Image Processing. Browse projects, skills, and cipher simulators." />
+  <meta name="keywords"    content="cryptography, cybersecurity, portfolio, university, cipher, encryption, web development, student, sifat shikder" />
+  <meta name="author"      content="Sifat Shikder" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:title"       content="Sifat Shikder | Cybersecurity Portfolio" />
+  <meta property="og:description" content="Cryptography & Cybersecurity student portfolio with interactive cipher simulators." />
+  <meta property="og:type"        content="website" />
+  <meta property="og:url"         content="https://sifatshikder.github.io" />
+
+  <!-- Favicon Placeholder -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    /* Inline critical override to ensure hero min-height on all browsers */
+    #home { min-height: 100vh; }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       NAVIGATION
+  ══════════════════════════════════════════ -->
+  <nav id="navbar" role="navigation" aria-label="Main Navigation">
+    <div class="nav-container">
+
+      <!-- Logo -->
+      <a href="#home" class="nav-logo" aria-label="Go to top">CIPHER.IO</a>
+
+      <!-- Nav Links -->
+      <ul class="nav-links" id="nav-links" role="menubar">
+        <li role="none"><a href="#home"     role="menuitem" class="active">Home</a></li>
+        <li role="none"><a href="#about"    role="menuitem">About</a></li>
+        <li role="none"><a href="#skills"   role="menuitem">Skills</a></li>
+        <li role="none"><a href="#projects" role="menuitem">Projects</a></li>
+        <li role="none"><a href="#resume"   role="menuitem">Resume</a></li>
+        <li role="none"><a href="#contact"  role="menuitem">Contact</a></li>
+      </ul>
+
+      <!-- Actions -->
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle mobile menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════
+       HERO / HOME SECTION
+  ══════════════════════════════════════════ -->
+  <section id="home" aria-label="Hero">
+    <canvas id="particles-canvas"></canvas>
+
+    <div class="container">
+      <div class="hero-inner">
+
+        <!-- Left: Text Content -->
+        <div class="hero-content">
+          <!-- Availability Badge -->
+          <div class="hero-badge">
+            <span class="dot"></span>
+            Available for Internships &amp; Collaborations
+          </div>
+
+          <!-- Name -->
+          <h1 class="hero-name">
+            Hi, I'm <span class="highlight">Sifat Shikder</span>
+          </h1>
+
+          <!-- Typed Role -->
+          <p class="hero-role">
+            &gt; <span id="typed-role">Cryptography Enthusiast</span><span style="opacity:0.5;">|</span>
+          </p>
+
+          <!-- University -->
+          <p class="hero-university">
+            🎓 &nbsp;B.Sc. in Information &amp; Communication Technology &nbsp;·&nbsp; MBSTU
+          </p>
+
+          <!-- Description -->
+          <p class="hero-description">
+            A passionate student diving deep into the world of cryptography,
+            cybersecurity, and digital image processing. I build secure systems,
+            study classical and modern ciphers, and create tools that make
+            complex concepts interactive and accessible.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">🚀 View Projects</a>
+            <a href="assets/resume.docx" download="Sifat_Shikder_Resume.docx" class="btn btn-outline">📄 Download CV</a>
+          </div>
+
+          <!-- Stats -->
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-value" data-count="5" data-suffix="">5+</div>
+              <div class="stat-label">Cipher Types</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" data-count="10" data-suffix="">10+</div>
+              <div class="stat-label">Projects</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" data-count="3" data-suffix="">3+</div>
+              <div class="stat-label">Years Study</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Profile Image -->
+        <div class="hero-image-wrapper">
+          <div class="profile-frame">
+            <!-- Spinning ring -->
+            <div class="profile-ring"></div>
+
+            <!-- Replace src with your actual photo, e.g.: assets/images/profile.jpg -->
+            <div class="profile-placeholder" role="img" aria-label="Profile photo placeholder">
+              <span class="icon">👤</span>
+              <p>Replace with<br/>your photo</p>
+            </div>
+
+            <!-- Floating Info Badges -->
+            <div class="float-badge">
+              <span class="fb-icon">🔐</span>
+              Cryptography
+            </div>
+            <div class="float-badge">
+              <span class="fb-icon">🛡️</span>
+              Cybersecurity
+            </div>
+            <div class="float-badge">
+              <span class="fb-icon">🖼️</span>
+              Image Processing
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})" role="button" tabindex="0" aria-label="Scroll down">
+      <div class="mouse"></div>
+      <span>Scroll Down</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       ABOUT SECTION
+  ══════════════════════════════════════════ -->
+  <section id="about" aria-label="About Me">
+    <div class="container">
+      <h2 class="section-title reveal">About Me</h2>
+      <div class="section-divider reveal"></div>
+      <p class="section-subtitle reveal">Learn more about my background, interests, and academic journey.</p>
+
+      <div class="about-grid">
+
+        <!-- Image Column -->
+        <div class="about-image-col reveal">
+          <!-- Replace with your about-page image -->
+          <div class="about-img-frame" role="img" aria-label="About photo placeholder">
+            <span class="icon">🧑‍💻</span>
+            <p>Your Photo Here</p>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="about-quick-stats">
+            <div class="quick-stat">
+              <div class="qs-value">3.28</div>
+              <div class="qs-label">GPA</div>
+            </div>
+            <div class="quick-stat">
+              <div class="qs-value">3rd</div>
+              <div class="qs-label">Year</div>
+            </div>
+            <div class="quick-stat">
+              <div class="qs-value">5</div>
+              <div class="qs-label">Ciphers</div>
+            </div>
+            <div class="quick-stat">
+              <div class="qs-value">10+</div>
+              <div class="qs-label">Projects</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Content Column -->
+        <div class="about-content">
+          <div class="about-label reveal">Who I Am</div>
+          <h2 class="about-heading reveal">Passionate About <span style="background:var(--gradient-accent);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Cryptography</span> &amp; Cybersecurity</h2>
+
+          <p class="about-text reveal">
+            I am a dedicated Information &amp; Communication Technology student specializing in
+            <strong>Cryptography</strong>, <strong>Cybersecurity</strong>, and
+            <strong>Digital Image Processing</strong>. My academic journey has
+            ignited a deep passion for information security, mathematical
+            algorithms, and the science of secure communications.
+          </p>
+
+          <p class="about-text reveal">
+            Currently pursuing my degree at <strong>Mawlana Bhashani Science &amp; Technology University (MBSTU)</strong>, I
+            explore classical ciphers, modern encryption schemes, and their
+            real-world applications. I believe that understanding the foundations
+            of cryptography is essential to building a secure digital future.
+          </p>
+
+          <!-- Interests -->
+          <div class="about-label reveal reveal-delay-1">My Interests</div>
+          <div class="interests-grid reveal reveal-delay-2">
+            <span class="interest-item">🔐 Classical Cryptography</span>
+            <span class="interest-item">🛡️ Network Security</span>
+            <span class="interest-item">🖼️ Digital Image Processing</span>
+            <span class="interest-item">💻 Web Development</span>
+            <span class="interest-item">🔬 Cryptanalysis</span>
+            <span class="interest-item">🤖 Machine Learning</span>
+            <span class="interest-item">📊 Data Analysis</span>
+            <span class="interest-item">📡 Information Theory</span>
+          </div>
+
+          <!-- Education Timeline -->
+          <div class="about-label reveal">Education Timeline</div>
+          <div class="timeline reveal">
+            <div class="timeline-item">
+              <div class="timeline-year">2023 – Present</div>
+              <div class="timeline-title">B.Sc. in Information &amp; Communication Technology</div>
+              <div class="timeline-inst">Mawlana Bhashani Science &amp; Technology University (MBSTU)</div>
+              <div class="timeline-desc">Specialization in Cryptography &amp; Network Security. Relevant courses: Cryptography, Network Security, Digital Image Processing, Data Structures &amp; Algorithms.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">2021</div>
+              <div class="timeline-title">Higher Secondary Certificate (HSC)</div>
+              <div class="timeline-inst">Your College Name, Your City</div>
+              <div class="timeline-desc">Science Group – GPA: 5.00. Focused on Mathematics, Physics, and Chemistry.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">2019</div>
+              <div class="timeline-title">Secondary School Certificate (SSC)</div>
+              <div class="timeline-inst">Your School Name, Your City</div>
+              <div class="timeline-desc">Science Group – GPA: 5.00. Strong foundation in Mathematics and Sciences.</div>
+            </div>
+          </div>
+
+          <!-- Contact Info -->
+          <div class="about-label reveal">Contact Information</div>
+          <div class="contact-info-grid reveal">
+            <div class="contact-info-item">
+              <span class="ci-icon">📱</span>
+              <span>+880 1XXX-XXXXXX</span>
+            </div>
+            <div class="contact-info-item">
+              <span class="ci-icon">💼</span>
+              <span>linkedin.com/in/sifatshikder</span>
+            </div>
+            <div class="contact-info-item">
+              <span class="ci-icon">🐙</span>
+              <span>github.com/sifatshikder</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SKILLS SECTION
+  ══════════════════════════════════════════ -->
+  <section id="skills" aria-label="Skills">
+    <div class="container">
+      <h2 class="section-title reveal">Technical Skills</h2>
+      <div class="section-divider reveal"></div>
+      <p class="section-subtitle reveal">My core competencies and areas of expertise developed through coursework and personal projects.</p>
+
+      <div class="skills-grid">
+
+        <!-- Cryptography -->
+        <div class="skill-card reveal">
+          <span class="skill-icon">🔐</span>
+          <div class="skill-name">Cryptography</div>
+          <p class="skill-desc">Proficient in classical and modern ciphers including Caesar, Vigenère, Playfair, Hill, RSA, and AES. Deep understanding of mathematical foundations.</p>
+          <div class="skill-progress-bar">
+            <div class="skill-progress-fill" style="--w:0.88" data-width="0.88"></div>
+          </div>
+          <div class="skill-level-labels"><span>Beginner</span><span>Advanced (88%)</span></div>
+          <div class="skill-sub-tags">
+            <span class="tag">Caesar Cipher</span>
+            <span class="tag">Playfair</span>
+            <span class="tag">Hill Cipher</span>
+            <span class="tag">RSA</span>
+            <span class="tag">AES Concepts</span>
+          </div>
+        </div>
+
+        <!-- Cybersecurity -->
+        <div class="skill-card reveal reveal-delay-1">
+          <span class="skill-icon">🛡️</span>
+          <div class="skill-name">Cybersecurity</div>
+          <p class="skill-desc">Knowledge of network security principles, threat modeling, vulnerability assessment, cryptographic protocols, and secure system design.</p>
+          <div class="skill-progress-bar">
+            <div class="skill-progress-fill" data-width="0.80"></div>
+          </div>
+          <div class="skill-level-labels"><span>Beginner</span><span>Proficient (80%)</span></div>
+          <div class="skill-sub-tags">
+            <span class="tag">Network Security</span>
+            <span class="tag">SSL/TLS</span>
+            <span class="tag">Threat Modeling</span>
+            <span class="tag">CTF Challenges</span>
+          </div>
+        </div>
+
+        <!-- Digital Image Processing -->
+        <div class="skill-card reveal reveal-delay-2">
+          <span class="skill-icon">🖼️</span>
+          <div class="skill-name">Digital Image Processing</div>
+          <p class="skill-desc">Experience in image filtering, edge detection, morphological operations, and image steganography using Python and OpenCV.</p>
+          <div class="skill-progress-bar">
+            <div class="skill-progress-fill" data-width="0.75"></div>
+          </div>
+          <div class="skill-level-labels"><span>Beginner</span><span>Proficient (75%)</span></div>
+          <div class="skill-sub-tags">
+            <span class="tag">OpenCV</span>
+            <span class="tag">Steganography</span>
+            <span class="tag">Filtering</span>
+            <span class="tag">Edge Detection</span>
+          </div>
+        </div>
+
+        <!-- Web Development -->
+        <div class="skill-card reveal">
+          <span class="skill-icon">💻</span>
+          <div class="skill-name">Web Development</div>
+          <p class="skill-desc">Building responsive and interactive web applications using HTML5, CSS3, and vanilla JavaScript. Focus on clean, accessible, and semantic markup.</p>
+          <div class="skill-progress-bar">
+            <div class="skill-progress-fill" data-width="0.82"></div>
+          </div>
+          <div class="skill-level-labels"><span>Beginner</span><span>Advanced (82%)</span></div>
+          <div class="skill-sub-tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Responsive Design</span>
+          </div>
+        </div>
+
+        <!-- Programming -->
+        <div class="skill-card reveal reveal-delay-1">
+          <span class="skill-icon">⌨️</span>
+          <div class="skill-name">Programming</div>
+          <p class="skill-desc">Multi-language developer proficient in Python, C/C++, and Java. Experience with algorithms, data structures, and mathematical computing.</p>
+          <div class="skill-progress-bar">
+            <div class="skill-progress-fill" data-width="0.85"></div>
+          </div>
+          <div class="skill-level-labels"><span>Beginner</span><span>Advanced (85%)</span></div>
+          <div class="skill-sub-tags">
+            <span class="tag">Python</span>
+            <span class="tag">C / C++</span>
+            <span class="tag">Java</span>
+            <span class="tag">Algorithms</span>
+          </div>
+        </div>
+
+        <!-- Problem Solving -->
+        <div class="skill-card reveal reveal-delay-2">
+          <span class="skill-icon">🧩</span>
+          <div class="skill-name">Problem Solving</div>
+          <p class="skill-desc">Analytical thinker with a structured approach to complex problems. Experienced in breaking down cryptographic and algorithmic challenges systematically.</p>
+          <div class="skill-progress-bar">
+            <div class="skill-progress-fill" data-width="0.90"></div>
+          </div>
+          <div class="skill-level-labels"><span>Beginner</span><span>Expert (90%)</span></div>
+          <div class="skill-sub-tags">
+            <span class="tag">Logical Thinking</span>
+            <span class="tag">Cryptanalysis</span>
+            <span class="tag">Competitive Coding</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       PROJECTS SECTION
+  ══════════════════════════════════════════ -->
+  <section id="projects" aria-label="Projects">
+    <div class="container">
+      <h2 class="section-title reveal">My Projects</h2>
+      <div class="section-divider reveal"></div>
+      <p class="section-subtitle reveal">A showcase of academic and personal projects in cryptography, security, and web development.</p>
+
+      <div class="projects-grid">
+
+        <!-- ── MAJOR PROJECT: Cryptanalysis Simulator ── -->
+        <div class="project-card major reveal">
+          <!-- Screenshot Placeholder -->
+          <div class="project-img" style="background: linear-gradient(135deg, rgba(0,212,255,0.08), rgba(139,92,246,0.08));">
+            <span class="img-icon">🔐</span>
+            <span style="font-size:0.8rem;color:var(--text-muted);">Cipher Simulator Preview</span>
+            <div class="project-img-overlay">
+              <a href="cryptanalysis-project.html" class="btn btn-primary btn-sm">Open Project →</a>
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag">⭐ Major Project</span>
+              <span class="tag">Cryptography</span>
+              <span class="tag">Interactive</span>
+            </div>
+            <h3 class="project-title major-title">Cryptanalysis &amp; Cipher Simulator</h3>
+            <p class="project-desc">
+              A fully interactive browser-based educational tool implementing five classical ciphers
+              (Caesar, Monoalphabetic, Vigenère, Playfair, and Hill) with real-time encryption/decryption,
+              a frequency analysis tool with Chart.js visualization, and a comprehensive cipher comparison table.
+              All algorithms are implemented from scratch in vanilla JavaScript and run entirely in the browser.
+            </p>
+            <div class="project-tech">
+              <span class="tech-badge">HTML5</span>
+              <span class="tech-badge">CSS3</span>
+              <span class="tech-badge">JavaScript</span>
+              <span class="tech-badge">Chart.js</span>
+              <span class="tech-badge">Linear Algebra</span>
+              <span class="tech-badge">Number Theory</span>
+            </div>
+            <div class="project-actions">
+              <a href="cryptanalysis-project.html" class="btn btn-primary">🚀 View Simulator</a>
+              <a href="https://github.com/sifatshikder/cipher-simulator" target="_blank" rel="noopener" class="btn btn-outline btn-sm">🐙 GitHub</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2: Steganography Tool -->
+        <div class="project-card reveal">
+          <div class="project-img" style="background: linear-gradient(135deg, rgba(16,185,129,0.08), rgba(59,130,246,0.08));">
+            <span class="img-icon">🖼️</span>
+            <span style="font-size:0.8rem;color:var(--text-muted);">Steganography Tool</span>
+            <div class="project-img-overlay">
+              <span class="btn btn-outline btn-sm" style="pointer-events:none;">Coming Soon</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag">Image Processing</span>
+              <span class="tag">Steganography</span>
+            </div>
+            <h3 class="project-title">LSB Image Steganography</h3>
+            <p class="project-desc">A Python-based tool to hide secret messages inside digital images using the Least Significant Bit (LSB) technique. Supports encoding and decoding without visible image quality loss.</p>
+            <div class="project-tech">
+              <span class="tech-badge">Python</span>
+              <span class="tech-badge">OpenCV</span>
+              <span class="tech-badge">PIL/Pillow</span>
+              <span class="tech-badge">NumPy</span>
+            </div>
+            <div class="project-actions">
+              <a href="https://github.com/sifatshikder" target="_blank" rel="noopener" class="btn btn-outline btn-sm">🐙 GitHub</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3: Network Security Monitor -->
+        <div class="project-card reveal reveal-delay-1">
+          <div class="project-img" style="background: linear-gradient(135deg, rgba(239,68,68,0.08), rgba(245,158,11,0.08));">
+            <span class="img-icon">🌐</span>
+            <span style="font-size:0.8rem;color:var(--text-muted);">Network Monitor</span>
+            <div class="project-img-overlay">
+              <span class="btn btn-outline btn-sm" style="pointer-events:none;">Coming Soon</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag">Cybersecurity</span>
+              <span class="tag">Networking</span>
+            </div>
+            <h3 class="project-title">Network Packet Analyzer</h3>
+            <p class="project-desc">A lightweight network packet sniffer and analyzer built with Python and Scapy. Captures, decodes, and visualizes network traffic in real-time for educational security analysis.</p>
+            <div class="project-tech">
+              <span class="tech-badge">Python</span>
+              <span class="tech-badge">Scapy</span>
+              <span class="tech-badge">Socket Programming</span>
+            </div>
+            <div class="project-actions">
+              <a href="https://github.com/sifatshikder" target="_blank" rel="noopener" class="btn btn-outline btn-sm">🐙 GitHub</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4: Password Manager -->
+        <div class="project-card reveal reveal-delay-2">
+          <div class="project-img" style="background: linear-gradient(135deg, rgba(139,92,246,0.08), rgba(239,68,68,0.08));">
+            <span class="img-icon">🔑</span>
+            <span style="font-size:0.8rem;color:var(--text-muted);">Password Manager</span>
+            <div class="project-img-overlay">
+              <span class="btn btn-outline btn-sm" style="pointer-events:none;">Coming Soon</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag">Security</span>
+              <span class="tag">Encryption</span>
+            </div>
+            <h3 class="project-title">Secure Password Manager</h3>
+            <p class="project-desc">A local password manager using AES-256 encryption to securely store credentials. Features master password authentication, password generation, and encrypted local storage.</p>
+            <div class="project-tech">
+              <span class="tech-badge">Python</span>
+              <span class="tech-badge">AES-256</span>
+              <span class="tech-badge">cryptography lib</span>
+              <span class="tech-badge">Tkinter</span>
+            </div>
+            <div class="project-actions">
+              <a href="https://github.com/sifatshikder" target="_blank" rel="noopener" class="btn btn-outline btn-sm">🐙 GitHub</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       RESUME SECTION
+  ══════════════════════════════════════════ -->
+  <section id="resume" aria-label="Resume">
+    <div class="container">
+      <h2 class="section-title reveal">My Resume</h2>
+      <div class="section-divider reveal"></div>
+      <p class="section-subtitle reveal">A summary of my education, experience, and skills. Download the full PDF below.</p>
+
+      <div class="resume-wrapper">
+
+        <!-- Sidebar -->
+        <div class="resume-sidebar reveal">
+          <div class="resume-avatar">👤</div>
+          <div class="resume-name">Sifat Shikder</div>
+          <div class="resume-title-text">Cybersecurity &amp; Cryptography Student</div>
+
+          <div class="resume-contact-list">
+            <div class="resume-contact-item">
+              <span>📱</span>
+              <span>+880 1XXX-XXXXXX</span>
+            </div>
+            <div class="resume-contact-item">
+              <span>📍</span>
+              <span>Bangladesh</span>
+            </div>
+            <div class="resume-contact-item">
+              <span>💼</span>
+              <span>linkedin.com/in/sifatshikder</span>
+            </div>
+            <div class="resume-contact-item">
+              <span>🐙</span>
+              <span>github.com/sifatshikder</span>
+            </div>
+          </div>
+
+          <!-- Download Button -->
+          <a href="assets/resume.docx" download="Sifat_Shikder_Resume.docx" class="btn btn-primary resume-download-btn" id="download-resume-btn">
+            📄 Download My Resume
+          </a>
+        </div>
+
+        <!-- Resume Main Content -->
+        <div class="resume-main">
+
+          <!-- Education -->
+          <div class="resume-block reveal">
+            <div class="resume-section-header">
+              <div class="resume-section-icon">🎓</div>
+              <h3 class="resume-section-title">Education</h3>
+            </div>
+            <div class="resume-item">
+              <div class="resume-date">2023 – Present</div>
+              <div class="resume-item-content">
+                <div class="resume-item-title">Bachelor of Science in Information &amp; Communication Technology</div>
+                <div class="resume-item-sub">Mawlana Bhashani Science &amp; Technology University (MBSTU)</div>
+                <div class="resume-item-desc">Specialization in Cryptography &amp; Network Security · Relevant coursework: Cryptography, Network Security, Digital Image Processing, Data Structures, Algorithms, Linear Algebra, Discrete Mathematics</div>
+              </div>
+            </div>
+            <div class="resume-item">
+              <div class="resume-date">2021</div>
+              <div class="resume-item-content">
+                <div class="resume-item-title">Higher Secondary Certificate (HSC)</div>
+                <div class="resume-item-sub">Your College Name · Science Group</div>
+                <div class="resume-item-desc">GPA: 5.00/5.00</div>
+              </div>
+            </div>
+            <div class="resume-item">
+              <div class="resume-date">2019</div>
+              <div class="resume-item-content">
+                <div class="resume-item-title">Secondary School Certificate (SSC)</div>
+                <div class="resume-item-sub">Your School Name · Science Group</div>
+                <div class="resume-item-desc">GPA: 5.00/5.00</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Projects -->
+          <div class="resume-block reveal">
+            <div class="resume-section-header">
+              <div class="resume-section-icon">🚀</div>
+              <h3 class="resume-section-title">Key Projects</h3>
+            </div>
+            <div class="resume-item">
+              <div class="resume-date">2026</div>
+              <div class="resume-item-content">
+                <div class="resume-item-title">Cryptanalysis &amp; Cipher Simulator</div>
+                <div class="resume-item-sub">Academic Project · HTML, CSS, JavaScript, Chart.js</div>
+                <div class="resume-item-desc">Implemented 5 classical cipher algorithms (Caesar, Monoalphabetic, Vigenère, Playfair, Hill) with interactive UI, frequency analysis tool, and cipher comparison. Fully browser-based, GitHub Pages deployed.</div>
+              </div>
+            </div>
+            <div class="resume-item">
+              <div class="resume-date">2023</div>
+              <div class="resume-item-content">
+                <div class="resume-item-title">LSB Image Steganography Tool</div>
+                <div class="resume-item-sub">Personal Project · Python, OpenCV, NumPy</div>
+                <div class="resume-item-desc">Developed a steganography tool to embed and extract secret messages in images using the LSB technique. Implemented visual quality analysis metrics (PSNR, MSE).</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skills -->
+          <div class="resume-block reveal">
+            <div class="resume-section-header">
+              <div class="resume-section-icon">⚡</div>
+              <h3 class="resume-section-title">Technical Skills</h3>
+            </div>
+            <div style="margin-bottom:10px;font-size:0.85rem;font-weight:600;color:var(--text-secondary);">Programming Languages</div>
+            <div class="resume-skills-grid" style="margin-bottom:16px;">
+              <span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">C/C++</span>
+              <span class="tag">Java</span><span class="tag">HTML5</span><span class="tag">CSS3</span>
+            </div>
+            <div style="margin-bottom:10px;font-size:0.85rem;font-weight:600;color:var(--text-secondary);">Tools &amp; Technologies</div>
+            <div class="resume-skills-grid" style="margin-bottom:16px;">
+              <span class="tag">OpenCV</span><span class="tag">NumPy</span><span class="tag">Git/GitHub</span>
+              <span class="tag">VS Code</span><span class="tag">Chart.js</span><span class="tag">Linux</span>
+            </div>
+            <div style="margin-bottom:10px;font-size:0.85rem;font-weight:600;color:var(--text-secondary);">Cryptography &amp; Security</div>
+            <div class="resume-skills-grid">
+              <span class="tag">Classical Ciphers</span><span class="tag">Cryptanalysis</span>
+              <span class="tag">Network Security</span><span class="tag">Steganography</span>
+              <span class="tag">Frequency Analysis</span>
+            </div>
+          </div>
+
+
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       CONTACT SECTION
+  ══════════════════════════════════════════ -->
+  <section id="contact" aria-label="Contact">
+    <div class="container">
+      <h2 class="section-title reveal">Get In Touch</h2>
+      <div class="section-divider reveal"></div>
+      <p class="section-subtitle reveal">Have a project idea, collaboration proposal, or just want to say hello? Send me a message!</p>
+
+      <div class="contact-grid">
+
+        <!-- Left: Contact Info -->
+        <div class="contact-info-cards reveal">
+          <h3 style="font-family:var(--font-title);font-size:1.3rem;margin-bottom:24px;">Let's Connect</h3>
+
+          <div class="contact-card">
+            <div class="cc-icon blue">💼</div>
+            <div>
+              <div class="cc-label">LinkedIn</div>
+              <a href="https://linkedin.com/in/sifatshikder" target="_blank" rel="noopener" class="cc-value">linkedin.com/in/sifatshikder</a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="cc-icon purple">🐙</div>
+            <div>
+              <div class="cc-label">GitHub</div>
+              <a href="https://github.com/sifatshikder" target="_blank" rel="noopener" class="cc-value">github.com/sifatshikder</a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="cc-icon green">📱</div>
+            <div>
+              <div class="cc-label">Phone</div>
+              <a href="tel:+8801XXXXXXXXX" class="cc-value">+880 1XXX-XXXXXX</a>
+            </div>
+          </div>
+
+          <p style="font-size:0.82rem;color:var(--text-muted);margin-top:16px;line-height:1.6;">
+            📍 Currently based in Bangladesh.<br/>
+            🕐 Response time: within 24 hours.
+          </p>
+        </div>
+
+        <!-- Right: Contact Form -->
+        <div class="contact-form-card reveal reveal-delay-1">
+          <h3 style="font-family:var(--font-title);font-size:1.2rem;margin-bottom:24px;">Send a Message</h3>
+
+          <form id="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="contact-name">Full Name *</label>
+                <input type="text" id="contact-name" name="name" class="form-input" placeholder="John Doe" required aria-required="true" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contact-email">Email Address *</label>
+                <input type="email" id="contact-email" name="email" class="form-input" placeholder="john@example.com" required aria-required="true" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="contact-subject">Subject *</label>
+              <input type="text" id="contact-subject" name="subject" class="form-input" placeholder="Project Collaboration / Internship Inquiry" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="contact-message">Message *</label>
+              <textarea id="contact-message" name="message" class="form-textarea" placeholder="Tell me about your project or idea..." rows="5" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary form-submit" id="contact-submit">✉️ Send Message</button>
+
+            <div class="form-success" id="form-success" role="alert">
+              ✅ Message sent! Thank you — I'll get back to you within 24 hours.
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════ -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand -->
+        <div class="footer-brand">
+          <a href="#home" class="nav-logo">CIPHER.IO</a>
+          <p class="footer-desc">
+            A passionate Cryptography &amp; Cybersecurity student building secure,
+            educational, and interactive digital experiences.
+          </p>
+          <div class="social-links">
+            <a href="https://github.com/sifatshikder" target="_blank" rel="noopener" class="social-link" title="GitHub" aria-label="GitHub">🐙</a>
+            <a href="https://linkedin.com/in/sifatshikder" target="_blank" rel="noopener" class="social-link" title="LinkedIn" aria-label="LinkedIn">💼</a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="footer-col-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Me</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+          </ul>
+        </div>
+
+        <!-- More Links -->
+        <div>
+          <h4 class="footer-col-title">More</h4>
+          <ul class="footer-links">
+            <li><a href="#resume">Resume</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="cryptanalysis-project.html">Cipher Simulator</a></li>
+          </ul>
+        </div>
+
+        <!-- Resources -->
+        <div>
+          <h4 class="footer-col-title">Resources</h4>
+          <ul class="footer-links">
+            <li><a href="assets/resume.pdf" download>Download CV</a></li>
+            <li><a href="https://github.com/sifatshikder" target="_blank" rel="noopener">GitHub Profile</a></li>
+            <li><a href="cryptanalysis-project.html#freq-analysis">Frequency Tool</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p class="footer-copy">
+          © 2026 <span>Sifat Shikder</span>. All rights reserved.
+        </p>
+        <p class="footer-made">
+          Built with ❤️ using HTML · CSS · JavaScript
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Main JavaScript -->
+  <script src="js/script.js"></script>
+
+  <!-- Animate skill progress bars via Intersection Observer -->
+  <script>
+    // Skill bar animation based on data-width attribute
+    const fills = document.querySelectorAll('.skill-progress-fill');
+    const fillObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const width = entry.target.getAttribute('data-width') || 0.8;
+          entry.target.style.transform = `scaleX(${width})`;
+          fillObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    fills.forEach(f => fillObserver.observe(f));
+  </script>
+
+</body>
+</html>
